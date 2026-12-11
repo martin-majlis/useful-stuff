@@ -9,7 +9,7 @@ current_dir=$( dirname "$0" )
 source "${current_dir}/common.sh"
 
 command_exists git "https://git-scm.com/downloads"
-command_exists pre-commit "https://pre-commit.com/#installation"
+command_exists uvx "https://docs.astral.sh/uv/getting-started/installation/"
 
 hooks_path=$( git config --global core.hooksPath )
 exit_code=$?
@@ -19,7 +19,7 @@ if [ "${exit_code}" == "0" ]; then
 fi;
 
 echo "Install pre-commit hooks"
-pre-commit install
+uvx pre-commit install
 
 if [ "${exit_code}" == "0" ]; then
     echo "Restoring core.hooksPath; it will be ${hooks_path}";
